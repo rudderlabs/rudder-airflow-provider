@@ -200,18 +200,17 @@ Key patterns:
 
 - **pyproject.toml** - Modern Python packaging (PEP 517/518)
 - **Airflow provider discovery** via entry point: `apache_airflow_provider` → `get_provider_info()`
-- **Version**: Manually maintained in `pyproject.toml` (current: 2.4.1)
+- **Version**: Set by release-please in `pyproject.toml` and `.release-please-manifest.json`. Do not edit it by hand.
 - **Python requirement**: >= 3.11
 - **Airflow requirement**: >= 2.10.0
 
 ## Release Process
 
-Releases are automated via GitHub Actions (`.github/workflows/release.yaml`):
-1. Create a GitHub release
-2. Workflow builds wheel and source distribution
-3. Publishes to PyPI using trusted publishing (no token needed)
-
-Manual version bump required in `pyproject.toml` before release.
+Releases use release-please (`.github/workflows/release-please.yaml`). Do not create releases or tags by hand.
+1. Merge PRs to `main` with Conventional Commit titles (`feat:`, `fix:`, `chore:` ...). `Validate PR title` checks them.
+2. release-please opens or updates the `chore: release x.y.z` PR. It bumps `pyproject.toml` and `CHANGELOG.md`.
+3. Merging the release PR creates the tag (no `v` prefix, e.g. `2.4.4`) and the GitHub release.
+4. The published release starts `.github/workflows/release.yaml`, which builds the wheel and source distribution and publishes to PyPI with trusted publishing (no token needed).
 
 ## Important Notes
 
